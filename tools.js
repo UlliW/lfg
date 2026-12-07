@@ -1,5 +1,12 @@
 const tools = [
   {
+    title: "Klima-Prompt-Generator",
+    description: "Projektarbeit strukturieren · mit KI-Unterstützung ausarbeiten",
+    audience: "Klasse 9",
+    subjects: "alle Fächer",
+    url: "tools/klimawandel/index.html",
+  },
+  {
     title: "Rechtschreib-Trainer",
     description: "Rechtschreibung üben · Regelhilfen, Fehlertraining, Diktate",
     audience: "Klassen 5–10",
@@ -35,13 +42,6 @@ const tools = [
     url: "tools/4k-training/index.html",
   },
   {
-    title: "Klima-Campus",
-    description: "Klimawandel · Lernmodule, Methodenwerkstatt",
-    audience: "Klassen 9",
-    subjects: "Entdeckerschule, fächerübergreifend, Deeper-Learning",
-    url: "tools/klima-campus/index.html",
-  },
-  {
     title: "GFS-Prompt-Generator",
     description: "Leitfrage entwickeln · Quellen recherchieren · GFS ausarbeiten",
     audience: "ab Klasse 7",
@@ -54,41 +54,6 @@ const tools = [
     audience: "Klassen 5–6",
     subjects: "Geographie",
     url: "tools/gradnetz-simulator/index.html",
-  },
-  {
-    title: "LB Stabilität 1 - 1. Belastungen & Verformungen",
-    description: "Unterstützende Materialien · Lernbaustein Stabilität",
-    audience: "Klassen 8-9",
-    subjects: "NIT",
-    url: "tools/belastungen-erkennen/index.html",
-  },
-  {
-    title: "LB Stabilität 1 - 2. Zugstabilität",
-    description: "Unterstützende Materialien · Lernbaustein Stabilität",
-    audience: "Klassen 8-9",
-    subjects: "NIT",
-    url: "tools/zugstabilitaet/index.html",
-  },
-  {
-    title: "LB Stabilität 1 - 3. Druckstabilität",
-    description: "Unterstützende Materialien · Lernbaustein Stabilität",
-    audience: "Klassen 8-9",
-    subjects: "NIT",
-    url: "tools/druckstabilitaet/index.html",
-  },
-  {
-    title: "LB Stabilität 1 - 4. Schubstabilität",
-    description: "Unterstützende Materialien · Lernbaustein Stabilität",
-    audience: "Klassen 8-9",
-    subjects: "NIT",
-    url: "tools/schubstabilitaet/index.html",
-  },
-  {
-    title: "LB Stabilität 1 - 5. Biegestabilität",
-    description: "Unterstützende Materialien · Lernbaustein Stabilität",
-    audience: "Klassen 8-9",
-    subjects: "NIT",
-    url: "tools/biegestabilitaet/index.html",
   },
   {
     title: "Tool-Prompt-Generator",
