@@ -7,6 +7,13 @@ const tools = [
     url: "tools/klimawandel/index.html",
   },
   {
+    title: "Lerncoach-Prompt-Generator",
+    description: "Verstehen · Üben · Klassenarbeiten vorbereiten",
+    audience: "Klassen 5 bis Kursstuef",
+    subjects: "alle Fächer",
+    url: "tools/lerncoach/index.html",
+  },
+  {
     title: "Rechtschreib-Trainer",
     description: "Rechtschreibung üben · Regelhilfen, Fehlertraining, Diktate",
     audience: "Klassen 5–10",
