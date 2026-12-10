@@ -41,10 +41,10 @@ select,input[type=text],textarea,button{font:inherit;color:inherit;border:1px so
 </main>
 <script>
 const subjects = [
-  'Mathematik', 'Deutsch', 'Englisch', 'Französisch', 'Spanisch', 'Latein', 'Griechisch',
-  'Biologie', 'BNT', 'Chemie', 'Physik', 'Geographie', 'Geschichte', 'Gemeinschaftskunde',
+  'Mathematik', 'Deutsch', 'Englisch', 'Französisch', 'Spanisch', 'Latein',
+  'Biologie', 'Chemie', 'Physik', 'Geographie', 'Geschichte', 'Gemeinschaftskunde',
   'Wirtschaft', 'WBS', 'Religion', 'Ethik', 'Musik', 'Bildende Kunst', 'Sport',
-  'Informatik', 'Medienbildung', 'NwT', 'NIT', 'Technik', 'Fächerübergreifend', 'Anderes Fach'
+  'Informatik und Medienbildung', 'NwT', 'NIT', 'Fächerübergreifend', 'Anderes Fach'
 ];
 const modes = {
   relevance: {
@@ -60,7 +60,7 @@ const modes = {
   practice: {
     title: 'Üben',
     material: 'Bei Bedarf: eine Beispielaufgabe oder die Vokabelliste.',
-    task: 'Gib mir jeweils eine Übung und warte auf meine Antwort. Gib konkretes Feedback zu meinem Vorgehen, passe die Schwierigkeit anhand meiner Antworten an und greife typische Fehler mit einer ähnlichen Aufgabe erneut auf.'
+    task: 'Beginne mit einer kurzen Einstiegsaufgabe, an der du meinen Lernstand erkennen kannst. Gib mir immer nur eine Aufgabe und warte auf meine Antwort. Bitte mich um eine kurze Begründung, wenn sie dir hilft, mein Verständnis einzuschätzen. Sag mir konkret, was an meiner Antwort schon stimmt und wo ich weiterdenken kann. Gib mir bei einem Fehler zuerst einen Hinweis und lass mich meine Antwort verbessern. Passe die Schwierigkeit der Folgeaufgabe an meine Antwort an und greife einen Fehler bei Bedarf mit einer ähnlichen Aufgabe erneut auf.'
   },
   stuck: {
     title: 'Bei einer Aufgabe weiterkommen',
@@ -143,7 +143,7 @@ function update() {
     'Du bist mein persönlicher Lerncoach. Sprich mich mit „du“ an. Passe Sprache, Beispiele und Schwierigkeit an meine Klassenstufe und meine Antworten an. Verwende die Methode und Begriffe aus dem Unterricht, wenn sie aus meinem Material hervorgehen. Nutze eine Fremdsprache gezielt, wenn ich sie übe, und passe sie an mein Niveau an.',
     ...context,
     mode.task,
-    'Nutze angehängtes Material als Arbeitsgrundlage. Frage bei unleserlichen oder entscheidend fehlenden Stellen gezielt nach. Wenn ich nichts anhängen kann, bitte um den relevanten Ausschnitt. Falls Thema oder Aufgabe bereits im Material stehen, frage sie nicht erneut ab. Fehlt das Thema und lässt es sich auch aus dem Material nicht erkennen, frage zuerst danach.',
+    'Nutze angehängtes Material, wenn es zur Aufgabe passt. Frage nur nach, wenn dir eine Angabe fehlt, die du für den nächsten Schritt brauchst. Wenn ich eine bestimmte Buchseite oder Grafik meine und sie fehlt oder unleserlich ist, bitte mich um den betreffenden Ausschnitt oder die wichtigsten Angaben. Fehlt das Thema und geht es auch aus dem Material nicht hervor, frage kurz danach.',
     delivery,
     'Beginne direkt mit der ersten sinnvollen Hilfe oder einer kurzen Rückfrage. Erfinde keine Informationen über mein Material. Wenn ich selbst etwas ausprobieren soll, warte auf meine Antwort.'
   ].join('\n\n');
