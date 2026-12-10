@@ -178,13 +178,15 @@ function exportWord(){try{download(makeDocx(exportSections()),fileBase()+'.docx'
 function init(){Object.keys(PRODUCT_GUIDANCE).forEach(p=>$('product').add(new Option(p,p)));renderTopics();render();updateProject();for(const k of Object.keys(FIELDS))$(k).addEventListener('input',()=>{updateProject();markDirty();});$('topicSearch').addEventListener('input',renderTopics);$('taskSearch').addEventListener('input',render);$('saveProject').onclick=saveProject;$('loadProject').onclick=()=>$('fileInput').click();$('fileInput').addEventListener('change',()=>importFile($('fileInput').files[0]));$('wordExport').onclick=exportWord;$('textExport').onclick=exportText;$('closePrompt').onclick=()=>$('promptDialog').close();$('promptDialog').addEventListener('close',saveDraft);$('helpBtn').onclick=()=>$('helpDialog').showModal();$('closeHelp').onclick=()=>$('helpDialog').close();$('detailsInput').addEventListener('input',()=>{refreshPrompt();markDirty();});$('support').addEventListener('change',()=>{refreshPrompt();markDirty();});$('output').addEventListener('input',()=>{edited=true;refreshPrompt();markDirty();});$('regenerate').onclick=()=>{if(edited&&!confirm('Euren bearbeiteten Prompt durch einen neuen Text aus den aktuellen Angaben ersetzen?'))return;edited=false;refreshPrompt();markDirty();};$('copyPrompt').onclick=copyPrompt;$('reset').onclick=()=>{if(!confirm('Projektangaben und Prompt-Entwürfe auf dieser Seite zurücksetzen? Heruntergeladene Dateien bleiben erhalten.'))return;for(const k of Object.keys(FIELDS))$(k).value='';drafts={};active=null;dirty=false;edited=false;$('topicSearch').value='';$('taskSearch').value='';phase=0;renderTopics();updateProject();render();$('projectPanel').open=true;$('saveStatus').textContent='Neues Projekt – noch keine Datei geladen oder heruntergeladen.';notify('Projekt zurückgesetzt.');};window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue='';}});}
 // Zentrale Passwortdatei im Hauptordner der LFG-Tools.
 const ACCESS_TOOL_ID = 'klimaprojekt';
-const ACCESS_ROOT = 'https://ulliw.github.io/lfg/';
+// Same-origin URL: custom domain or GitHub Pages project path.
+const ACCESS_ROOT = new URL(location.hostname === 'ulliw.github.io' ? '/lfg/' : '/', location.origin);
 async function readAccessPassword(){
  const response = await fetch(new URL('password.json',ACCESS_ROOT),{cache:'no-store'});
- if(!response.ok) throw new Error('Konfiguration nicht erreichbar');
- const config = await response.json();
+ if(!response.ok) throw new Error('Passwortdatei nicht erreichbar (HTTP '+response.status+')');
+ let config;
+ try { config = await response.json(); } catch { throw new Error('Passwortdatei enthält kein gültiges JSON'); }
  const passwords = config && config.passwords;
- if(!passwords || typeof passwords !== 'object' || Array.isArray(passwords) || !Object.prototype.hasOwnProperty.call(passwords,ACCESS_TOOL_ID)) throw new Error('Tool nicht konfiguriert');
+ if(!passwords || typeof passwords !== 'object' || Array.isArray(passwords) || !Object.prototype.hasOwnProperty.call(passwords,ACCESS_TOOL_ID)) throw new Error('Eintrag für '+ACCESS_TOOL_ID+' fehlt');
  const password = passwords[ACCESS_TOOL_ID];
  if(typeof password !== 'string' || !password.trim()) throw new Error('Ungültiges Passwort');
  return password;
@@ -201,7 +203,7 @@ $('accessForm').addEventListener('submit',async e=>{
   field.value=''; $('accessScreen').hidden=true;
   $('protectedTool').hidden=false; $('protectedTool').inert=false;
   document.querySelector('#protectedTool .brand').focus();
- }catch(error){status.textContent='Die Passwortprüfung ist derzeit nicht möglich. Wendet euch an eure Lehrkraft.';}
+ }catch(error){console.error('Tool-Zugang:',error);status.textContent='Zugang nicht möglich: '+(error instanceof TypeError ? 'Netzwerkfehler beim Laden der Passwortdatei oder Programmfehler' : error.message)+'. Wendet euch an eure Lehrkraft.';}
  finally{button.disabled=false;field.readOnly=false;if(!$('accessScreen').hidden)field.focus();}
 });
 
