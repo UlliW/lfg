@@ -1,6 +1,6 @@
 const tools = [
   {
-    title: "Klima-Prompt-Generator",
+    title: "Klima-Prompt-Generator (mit PW)",
     description: "Projektarbeit strukturieren · mit KI-Unterstützung ausarbeiten",
     audience: "Klasse 9",
     subjects: "alle Fächer",
@@ -12,6 +12,13 @@ const tools = [
     audience: "Klassen 5 bis Kursstuef",
     subjects: "alle Fächer",
     url: "tools/lerncoach/index.html",
+  },
+  {
+    title: "GFS-Prompt-Generator (mit PW)",
+    description: "Leitfrage entwickeln · Quellen recherchieren · GFS ausarbeiten",
+    audience: "ab Klasse 7",
+    subjects: "alle Fächer",
+    url: "tools/prompt-generator/index.html",
   },
   {
     title: "Rechtschreib-Trainer",
@@ -47,13 +54,6 @@ const tools = [
     audience: "Klassen 5-10",
     subjects: "Entdeckerschule, fächerübergreifend, Deeper Learning",
     url: "tools/4k-training/index.html",
-  },
-  {
-    title: "GFS-Prompt-Generator",
-    description: "Leitfrage entwickeln · Quellen recherchieren · GFS ausarbeiten",
-    audience: "ab Klasse 7",
-    subjects: "alle Fächer",
-    url: "tools/prompt-generator/index.html",
   },
   {
     title: "Gradnetz-Simulator",
