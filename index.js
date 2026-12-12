@@ -1,11 +1,18 @@
-const list = document.querySelector("#tools");
+const groups = new Map(
+  Array.from(document.querySelectorAll("#tools [data-category]"), list => [
+    list.dataset.category,
+    { list, section: list.closest("section"), entries: [] },
+  ]),
+);
 
 for (const tool of tools) {
+  const group = groups.get(tool.category);
+  if (!group) continue;
   const item = document.createElement("li");
   const link = document.createElement("a");
   link.href = tool.url;
 
-  const title = document.createElement("h2");
+  const title = document.createElement("h3");
   title.textContent = tool.title;
 
   const description = document.createElement("p");
@@ -28,7 +35,10 @@ for (const tool of tools) {
   if (metadata.children.length) link.append(metadata);
   link.append(arrow);
   item.append(link);
-  list.append(item);
+  group.list.append(item);
+  const category = group.section.querySelector("h2").textContent;
+  const text = normalize([tool.title, tool.description, tool.audience, tool.subjects, category].join(" "));
+  group.entries.push({ item, text });
 }
 
 const query = document.querySelector("#query");
@@ -42,20 +52,20 @@ function normalize(text) {
     .trim();
 }
 
-const entries = Array.from(list.children, (item, index) => {
-  const { title, description, audience, subjects } = tools[index];
-  return { item, text: normalize([title, description, audience, subjects].join(" ")) };
-});
-
 function filterTools() {
   const value = normalize(query.value);
   const terms = value ? value.split(" ") : [];
   let matches = 0;
 
-  for (const { item, text } of entries) {
-    const visible = terms.every(term => text.includes(term));
-    item.hidden = !visible;
-    if (visible) matches += 1;
+  for (const { section, entries } of groups.values()) {
+    let groupMatches = 0;
+    for (const { item, text } of entries) {
+      const visible = terms.every(term => text.includes(term));
+      item.hidden = !visible;
+      if (visible) groupMatches += 1;
+    }
+    section.hidden = groupMatches === 0;
+    matches += groupMatches;
   }
 
   status.textContent = !value ? "" : matches === 0 ? "Keine passenden Tools gefunden."

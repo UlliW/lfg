@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171633">
   <title>LFG-Tools</title>
-  <link rel="stylesheet" href="style.css?v=11">
-  <script src="tools.js?v=13" defer></script>
-  <script src="index.js?v=11" defer></script>
+  <link rel="stylesheet" href="style.css?v=12">
+  <script src="tools.js?v=14" defer></script>
+  <script src="index.js?v=12" defer></script>
   <link rel="stylesheet" href="rechtliches.css">
 </head>
 <body>
@@ -22,7 +22,20 @@
   </header>
   <main class="container">
     <p class="search-status" id="search-status" role="status"></p>
-    <ul class="tools" id="tools" aria-label="Werkzeuge"></ul>
+    <div id="tools">
+      <section class="tool-group" aria-labelledby="prompt-heading">
+        <h2 id="prompt-heading">Prompt-Generatoren</h2>
+        <ul class="tools" data-category="prompt"></ul>
+      </section>
+      <section class="tool-group" aria-labelledby="basis-heading">
+        <h2 id="basis-heading">Basis-Übungen</h2>
+        <ul class="tools" data-category="basis"></ul>
+      </section>
+      <section class="tool-group" aria-labelledby="fach-heading">
+        <h2 id="fach-heading">Fach-Tools</h2>
+        <ul class="tools" data-category="fach"></ul>
+      </section>
+    </div>
     <noscript><p>Aktiviere JavaScript, um die Werkzeuge anzuzeigen.</p></noscript>
 <nav class="lfg-rechtliches" aria-label="Rechtliches">
   <a href="https://lfg-ma.de/impressum-b/">Impressum</a>

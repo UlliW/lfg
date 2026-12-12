@@ -1,6 +1,7 @@
 const tools = [
   {
     title: "Klima-Prompt-Generator (mit PW)",
+    category: "prompt",
     description: "Projektarbeit strukturieren · mit KI-Unterstützung ausarbeiten",
     audience: "Klasse 9",
     subjects: "alle Fächer",
@@ -8,13 +9,15 @@ const tools = [
   },
   {
     title: "Lerncoach-Prompt-Generator",
+    category: "prompt",
     description: "Verstehen · Üben · Klassenarbeiten vorbereiten",
-    audience: "Klassen 5 bis Kursstuef",
+    audience: "Klassen 5 bis Kursstufe",
     subjects: "alle Fächer",
     url: "tools/lerncoach/index.html",
   },
   {
     title: "GFS-Prompt-Generator (mit PW)",
+    category: "prompt",
     description: "Leitfrage entwickeln · Quellen recherchieren · GFS ausarbeiten",
     audience: "ab Klasse 7",
     subjects: "alle Fächer",
@@ -22,6 +25,7 @@ const tools = [
   },
   {
     title: "Rechtschreib-Trainer",
+    category: "basis",
     description: "Rechtschreibung üben · Regelhilfen, Fehlertraining, Diktate",
     audience: "Klassen 5–10",
     subjects: "Deutsch",
@@ -29,6 +33,7 @@ const tools = [
   },
   {
     title: "Mathe-Grundlagen",
+    category: "basis",
     description: "Grundlagencheck machen · Übungsplan erhalten · gezielt trainieren",
     audience: "Klassen 5–9",
     subjects: "Mathematik",
@@ -36,6 +41,7 @@ const tools = [
   },
   {
     title: "MINT-Logiktrainer",
+    category: "basis",
     description: "Logik-Challenges aus allen MINT-Fächern",
     audience: "Klassen 5-10",
     subjects: "Mathe, Bio, Chemie, Physik, Informatik, NIT",
@@ -43,6 +49,7 @@ const tools = [
   },
   {
     title: "Weltwissen-Trainer",
+    category: "basis",
     description: "Allgemeinwissen · mit Lernkarten, Lernlinks, Wissensfragen",
     audience: "Klassen 5-10",
     subjects: "Geographie, Biologie, Geschichte, Gemeinschaftskunde, Physik, Chemie",
@@ -50,6 +57,7 @@ const tools = [
   },
   {
     title: "4K-Trainer",
+    category: "basis",
     description: "Teamübungen · drei Niveaus, Reflexion, Live-Abfrage.",
     audience: "Klassen 5-10",
     subjects: "Entdeckerschule, fächerübergreifend, Deeper Learning",
@@ -57,6 +65,7 @@ const tools = [
   },
   {
     title: "Gradnetz-Simulator",
+    category: "fach",
     description: "Breiten- und Längengrade erkunden · Koordinaten üben · Orte finden",
     audience: "Klassen 5–6",
     subjects: "Geographie",
@@ -64,6 +73,7 @@ const tools = [
   },
   {
     title: "Tool-Prompt-Generator",
+    category: "prompt",
     description: "Tool-Idee konkretisieren · KI-Prompt erstellen · Browser-Tool fürs LFG entwickeln",
     audience: "Lehrkräfte",
     subjects: "alle Fächer",

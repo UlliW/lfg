@@ -84,7 +84,9 @@ main { padding-block: clamp(1.25rem, 3.4vw, 3rem) 1rem; }
   text-decoration: none;
 }
 .tools a:focus-visible { outline: 3px solid var(--tile); outline-offset: 4px; }
-h2 {
+.tool-group + .tool-group { margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+.tool-group > h2 { margin: 0 0 .75rem; font-size: clamp(1.35rem, 2vw, 1.8rem); }
+.tools h3 {
   margin: 0;
   font-size: clamp(1.3rem, 2vw, 1.8rem);
   line-height: 1.12;
