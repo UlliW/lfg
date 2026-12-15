@@ -64,6 +64,14 @@ const tools = [
     url: "tools/4k-training/index.html",
   },
   {
+    title: "Mission 2030",
+    category: "fach",
+    description: "Spiele zum Geoprojekt: Globale Disparitäten",
+    audience: "Klasse 7",
+    subjects: "Geographie",
+    url: "tools/mission2030/index.html",
+  },
+  {
     title: "Gradnetz-Simulator",
     category: "fach",
     description: "Breiten- und Längengrade erkunden · Koordinaten üben · Orte finden",
