@@ -56,12 +56,12 @@ const tools = [
     url: "tools/weltwissen-trainer/index.html",
   },
   {
-    title: "4K-Trainer",
+    title: "Kompetenzwerkstatt",
     category: "basis",
-    description: "Teamübungen · drei Niveaus, Reflexion, Live-Abfrage.",
-    audience: "Klassen 5-10",
-    subjects: "Entdeckerschule, fächerübergreifend, Deeper Learning",
-    url: "tools/4k-training/index.html",
+    description: "Fachüberreifende Kompetenzen · trainieren und anwenden",
+    audience: "Klassen 5-KS2",
+    subjects: "fächerübergreifend",
+    url: "tools/kompetenztraining/index.html",
   },
   {
     title: "Mission 2030",
