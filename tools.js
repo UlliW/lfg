@@ -61,7 +61,7 @@ const tools = [
     description: "Fachüberreifende Kompetenzen · trainieren und anwenden",
     audience: "Klassen 5-KS2",
     subjects: "fächerübergreifend",
-    url: "tools/kompetenztraining/index.html",
+    url: "tools/kompetenzwerkstatt/index.html",
   },
   {
     title: "Mission 2030",
