@@ -64,6 +64,14 @@ const tools = [
     url: "tools/kompetenzwerkstatt/index.html",
   },
   {
+    title: "StaunRäume",
+    category: "basis",
+    description: "Räume für die großen Fragen · Denkimpulse",
+    audience: "Klassen 5-KS2",
+    subjects: "fächerübergreifend",
+    url: "tools/staunraeume/index.html",
+  },
+  {
     title: "Mission 2030",
     category: "fach",
     description: "Spiele zum Geoprojekt: Globale Disparitäten",
