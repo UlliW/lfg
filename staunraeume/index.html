@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080c13">
+  <title>Staunräume · LFG-Tools</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --base:#080c13; --panel:#101725; --ink:#f3f5f8; --muted:#a9b5c8;
+      --line:#283548; --accent:#bfe4f2; --hover:#182538;
+      font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    }
+    * {box-sizing:border-box}
+    body {margin:0;min-height:100vh;min-height:100dvh;background:radial-gradient(ellipse at 38% -9%,#1d3346 0%,transparent 56%),var(--base);color:var(--ink);line-height:1.55}
+    button,input,a {font:inherit}
+    a {color:inherit;text-decoration:none}
+    button,a {-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    button:focus-visible,a:focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+    [hidden] {display:none!important}
+    header {max-width:1320px;margin:auto;padding:17px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .symbol {display:inline-flex;align-items:center;gap:11px;color:#c5d4e4;font-size:.81rem;letter-spacing:.025em}
+    .glow {flex:0 0 11px;width:11px;height:11px;border:1px solid #b9e8fc;background:#85c9e6;border-radius:50%;box-shadow:0 0 23px 4px #a0dbfa70}
+    .back {font-size:.86rem;color:var(--muted);padding:8px 11px;border:1px solid transparent;border-radius:8px;white-space:nowrap}
+    .back:hover {background:#16263a;border-color:var(--line)}
+    main {width:min(1200px,100%);margin:0 auto;padding:clamp(20px,3.8vw,40px) clamp(17px,4vw,42px) 55px}
+    .intro {max-width:900px;margin-bottom:clamp(23px,3.3vw,34px)}
+    h1 {font-weight:470;font-size:clamp(2.8rem,6.6vw,4.7rem);letter-spacing:-.061em;line-height:1.01;margin:0 0 8px}
+    .subtitle {font-size:clamp(1.02rem,2.1vw,1.31rem);font-weight:400;margin:0;color:#d0dce8}
+    .instruction {font-size:.91rem;color:var(--muted);margin:16px 0 0}
+    h2 {margin:0;font-size:1.06rem;font-weight:600;letter-spacing:.005em;color:#d7e3ed}
+    .themes-heading {margin-bottom:13px}
+    .themes {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;align-items:stretch}
+    .theme-card {position:relative;display:flex;flex-direction:column;min-width:0;width:100%;text-align:left;color:var(--ink);padding:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+    .theme-card:hover {border-color:#7495af;transform:translateY(-2px);box-shadow:0 8px 22px #0005}
+    .theme-card[aria-pressed=true] {border-color:#b3e0f3;box-shadow:0 0 0 1px #b3e0f355;background:#152337}
+    .theme-img {width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;isolation:isolate;background:#0b1520}
+    .theme-img:before {content:"";position:absolute;inset:0;background-image:url("assets/themen.png");background-size:200% 200%;background-position:var(--position);background-repeat:no-repeat;transition:transform .35s}
+    .theme-card:hover .theme-img:before {transform:scale(1.035)}
+    .theme-img:after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,#070d1870)}
+    .theme-body {flex:1;display:flex;flex-direction:column;min-width:0;padding:13px 15px 15px;gap:5px}
+    .theme-title {font-weight:620;font-size:clamp(1.01rem,1.7vw,1.2rem);line-height:1.2;overflow-wrap:anywhere;letter-spacing:-.014em}
+    .theme-sub {font-size:.78rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+    .theme-bottom {display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:auto;padding-top:8px;color:#8da5ba;font-size:.75rem}
+    .theme-card[aria-pressed=true] .theme-bottom {color:#bce5f6}
+    .theme-status {min-width:0}
+    .theme-chevron {flex:none;font-size:1rem}
+    .collection {margin-top:30px}
+    .toolbar {display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+    .toolbar h2 {font-size:1.23rem;font-weight:550;letter-spacing:-.02em}
+    .count {color:var(--muted);font-size:.83rem}
+    .journeys {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
+    .journeys.single {grid-template-columns:minmax(0,1fr)}
+    .journey {position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;isolation:isolate;border:1px solid var(--line);border-radius:15px;background:var(--panel);transition:transform .23s,border-color .23s,box-shadow .23s}
+    .journey:hover {transform:translateY(-2px);border-color:#7896ac;box-shadow:0 12px 30px #0006}
+    .cover {display:flex;width:100%;min-width:0;max-width:100%;align-items:center;overflow:hidden;background:#02060a}
+    .cover-viewport {position:relative;width:100%;min-width:0;min-height:0;aspect-ratio:16/9;overflow:hidden;isolation:isolate}
+    .cover-art {position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;transition:transform .65s ease}
+    .journey:hover .cover-art {transform:scale(1.025)}
+    .cover-viewport:after {content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,#080d1729);pointer-events:none}
+    .journey-content {display:flex;flex-direction:column;justify-content:center;flex:1;min-width:0;max-width:100%;padding:clamp(18px,3vw,30px);gap:8px;overflow-wrap:anywhere}
+    .journey-title {font-size:clamp(1.5rem,2.6vw,2.2rem);line-height:1.15;letter-spacing:-.035em;font-weight:480;margin:0;text-wrap:balance}
+    .question {color:#dae6ef;font-size:clamp(.98rem,1.65vw,1.13rem);line-height:1.42;margin:0}
+    .description {color:var(--muted);font-size:.91rem;margin:0;line-height:1.48}
+    .meta {display:flex;flex-wrap:wrap;gap:5px 12px;color:var(--muted);font-size:.78rem;margin:4px 0}
+    .meta span {white-space:normal}
+    .meta span:not(:first-child)::before {content:"·";color:#7790a3;margin-right:10px}
+    .open {align-self:flex-start;border-radius:10px;background:var(--accent);color:#11283a;font-weight:650;font-size:.9rem;padding:10px 14px;margin-top:8px;display:inline-flex;align-items:center;gap:9px}
+    .journey:hover .open {background:#e2f5fc}
+    .single .journey {display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1fr);max-width:940px}
+    .single .cover {min-width:0;max-width:100%;width:100%;align-self:stretch}
+    .single .journey-content {min-width:0;grid-column:2;padding:clamp(20px,3vw,35px)}
+    .empty {padding:24px;color:var(--muted);border:1px solid var(--line);border-radius:14px;font-size:.93rem;margin:0}
+    @media(max-width:900px) {.themes {grid-template-columns:repeat(2,minmax(0,1fr))}.journeys:not(.single) {grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:640px) {
+      main {padding-top:18px}
+      .themes {gap:9px}
+      .theme-body {padding:10px 11px 12px}
+      .theme-sub {font-size:.75rem}
+      .theme-bottom {font-size:.7rem;align-items:flex-end}
+      .journeys:not(.single),.single .journey {display:grid;grid-template-columns:minmax(0,1fr)}
+      .single .journey-content {grid-column:1;padding:20px}
+      .journey-content {padding:20px}
+      .collection {margin-top:24px}
+      .symbol {font-size:.71rem}
+      .back {font-size:.76rem;padding:7px}
+    }
+    @media(prefers-reduced-motion:reduce) {.journey,.cover-art,.theme-card,.theme-img:before {transition:none}.journey:hover,.journey:hover .cover-art,.theme-card:hover,.theme-card:hover .theme-img:before {transform:none}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="symbol"><span class="glow" aria-hidden="true"></span>Ludwig-Frank-Gymnasium</div>
+    <a class="back" href="https://tools.lfg-ma.de/">← LFG-Tools</a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="main-title">
+      <h1 id="main-title">Staunräume</h1>
+      <p class="subtitle">Denkimpulse für die großen Fragen des Lebens</p>
+      <p class="instruction">Wählt einen Themenbereich und nehmt euch Zeit für eine Gedankenreise und die Fragen danach.</p>
+    </section>
+    <section aria-labelledby="themes-title">
+      <h2 class="themes-heading" id="themes-title">Themenbereiche</h2>
+      <div class="themes" id="themes" role="group" aria-label="Themenbereiche"></div>
+    </section>
+    <section class="collection" aria-labelledby="collection-title" id="collection">
+      <div class="toolbar">
+        <h2 id="collection-title"></h2>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+      <div class="journeys" id="journeys"></div>
+      <p id="empty" class="empty" hidden>Hier entstehen weitere Gedankenreisen.</p>
+      <noscript><p>Bitte aktiviere JavaScript, um die Gedankenreisen auszuwählen.</p></noscript>
+    </section>
+  </main>
+  <script src="catalog.js"></script>
+  <script>
+    "use strict";
+    const themes = window.STAUNRAUM_THEMEN || [];
+    const ready = (window.STAUNRAEUME || []).filter(j => j.status === "ready" && j.href);
+    const $ = id => document.getElementById(id);
+    const themeBox = $("themes"), grid = $("journeys");
+    const defaultTheme = themes.find(t => ready.some(j => j.category === t.name)) || themes[0];
+    const validHash = () => themes.find(t => "#" + t.id === window.location.hash);
+    let selected = validHash() || defaultTheme;
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text) node.textContent = text;
+      return node;
+    }
+    function card(j) {
+      const link = el("a", "journey");
+      link.href = j.href;
+      link.setAttribute("aria-label", j.title + " – Gedankenreise öffnen");
+      const cover = el("div", "cover"), viewport = el("div", "cover-viewport"), art = el("div", "cover-art");
+      art.setAttribute("aria-hidden", "true");
+      if (j.cover) art.style.backgroundImage = 'url("' + j.cover.replace(/"/g, "%22") + '")';
+      art.style.backgroundSize = j.coverSize || "cover";
+      art.style.backgroundPosition = j.coverPosition || "center";
+      viewport.append(art);
+      cover.append(viewport);
+      const content = el("div", "journey-content");
+      content.append(el("h3", "journey-title", j.title));
+      if (j.question) content.append(el("p", "question", j.question));
+      if (j.description) content.append(el("p", "description", j.description));
+      const meta = el("div", "meta");
+      [j.duration, j.discussion, j.grades].filter(Boolean).forEach(item => meta.append(el("span", "", item)));
+      if (meta.childElementCount) content.append(meta);
+      const open = el("span", "open", "Gedankenreise öffnen");
+      open.append(el("span", "", "→"));
+      content.append(open);
+      link.append(cover, content);
+      return link;
+    }
+    function countLabel(n) { return n === 1 ? "1 Gedankenreise" : n + " Gedankenreisen"; }
+    function render() {
+      if (!selected) {
+        $("collection-title").textContent = "Gedankenreisen";
+        $("empty").hidden = false;
+        return;
+      }
+      const visible = ready.filter(j => j.category === selected.name);
+      grid.replaceChildren(...visible.map(card));
+      grid.classList.toggle("single", visible.length === 1);
+      $("empty").hidden = visible.length > 0;
+      $("collection-title").textContent = selected.name;
+      $("count").textContent = visible.length ? countLabel(visible.length) : "In Vorbereitung";
+      for (const btn of themeBox.children) btn.setAttribute("aria-pressed", String(btn.dataset.theme === selected.id));
+    }
+    function choose(theme) {
+      selected = theme;
+      try { window.history.replaceState(null, "", "#" + theme.id); } catch {}
+      render();
+    }
+    for (const t of themes) {
+      const count = ready.filter(j => j.category === t.name).length;
+      const btn = el("button", "theme-card");
+      btn.type = "button";
+      btn.dataset.theme = t.id;
+      btn.setAttribute("aria-controls", "collection");
+      const photo = el("div", "theme-img");
+      photo.style.setProperty("--position", t.position || "center");
+      photo.setAttribute("aria-hidden", "true");
+      const copy = el("div", "theme-body");
+      copy.append(el("span", "theme-title", t.name), el("span", "theme-sub", t.description));
+      const bottom = el("span", "theme-bottom");
+      bottom.append(el("span", "theme-status", count ? countLabel(count) : "In Vorbereitung"), el("span", "theme-chevron", "↓"));
+      copy.append(bottom);
+      btn.append(photo, copy);
+      btn.addEventListener("click", () => choose(t));
+      themeBox.append(btn);
+    }
+    window.addEventListener("hashchange", () => { selected = validHash() || defaultTheme; render(); });
+    render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080c13">
+<title>Staunräume · Die Lotterie der Geburt</title>
+<style>
+:root{color-scheme:dark;--bg:#080c13;--panel:#101725;--ink:#f3f5f8;--muted:#a9b5c8;--line:#253245;--accent:#a9d8ee;--sheet:url('frames-a.png');--sheet2:url('frames-b.png')}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--bg)}
+body{margin:0;color:var(--ink);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% 0%,#152334 0,transparent 65%),var(--bg);min-height:100dvh}
+button,a,input{font:inherit}
+button,a{touch-action:manipulation}
+button{color:var(--ink);border:1px solid var(--line);background:#152031;border-radius:12px;padding:12px 17px;cursor:pointer;transition:background .18s,border .18s}
+button:hover,a.back:hover{background:#243951;border-color:#58758b}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.primary{background:#c3e5f2;color:#102537;border:0;font-weight:650}
+button.primary:hover{background:#e2f5fc}
+button.flat{background:transparent}
+button.small{font-size:.84rem;padding:9px 13px;border-radius:9px}
+a.back{color:var(--muted);text-decoration:none;padding:7px 10px;border:1px solid transparent;border-radius:8px;font-size:.86rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px clamp(16px,4vw,48px)}
+.brand{font-size:clamp(1.05rem,2.4vw,1.3rem);font-weight:620;letter-spacing:.03em}
+.brand span{display:inline-block;width:11px;height:11px;border:1px solid #bee6fa;background:#89cce9;border-radius:50%;box-shadow:0 0 22px 4px #a0dbfa77;margin-right:10px}
+main{width:min(1180px,100%);margin:0 auto;padding:10px clamp(12px,3vw,32px) 28px}
+[hidden]{display:none!important}
+.intro{position:relative;overflow:hidden;border:1px solid var(--line);min-height:clamp(480px,74dvh,780px);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:22px;background:#000}
+.intro-art,.pic{background-image:var(--sheet);background-size:200% 200%;background-repeat:no-repeat;position:absolute;inset:0}
+.intro-art{background-position:0 0;inset:auto;top:0;left:50%;width:max(100%,850px);aspect-ratio:16/9;transform:translateX(-50%)}
+.intro:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101920,#080d19bf 58%,#080d19),radial-gradient(ellipse at 50% 32%,transparent,#0004 80%);pointer-events:none}
+.intro-content{position:relative;z-index:1;max-width:780px;padding:32px clamp(20px,5vw,56px);margin-top:130px}
+.eyebrow{font-size:.76rem;letter-spacing:.17em;text-transform:uppercase;color:#b9d1e4}
+h1{font-size:clamp(2.2rem,6.5vw,5.25rem);line-height:1.04;letter-spacing:-.048em;font-weight:470;margin:14px 0}
+.intro-desc{font-size:clamp(1rem,2vw,1.25rem);color:#e0e6ee;margin:0 auto 24px;max-width:570px}
+.options{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:.87rem}
+.options label{display:flex;gap:8px;align-items:center}
+input[type=checkbox],input[type=range]{accent-color:#a9d8ee}
+.volume-control{display:flex;align-items:center;gap:7px}
+.volume-control input{width:75px}
+.details{color:var(--muted);font-size:.8rem;margin:17px auto 0}
+.player{background:#070b11;border:1px solid var(--line);border-radius:15px;overflow:hidden}
+.frame-wrap{background:#000;display:flex;justify-content:center;align-items:center}
+.frame{position:relative;aspect-ratio:16/9;width:100%;overflow:hidden;background:#000;isolation:isolate}
+.layer{position:absolute;inset:0;overflow:hidden;opacity:0;pointer-events:none}
+.pic{will-change:transform;transform-origin:center}
+.envelopes{background-position:0 0}
+.closeup{background-position:100% 0}
+.home-world{background-image:url('kitchen.png');background-size:cover;background-position:center}
+.city-world{background-position:100% 100%}
+.pic.alt{background-image:var(--sheet2)}
+.rural-world{background-position:0 0}
+.classroom{background-position:100% 0}
+.notebook{background-position:0 100%}
+.playground{background-position:100% 100%}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 55%,#0004 100%);z-index:8}
+.caption{position:absolute;z-index:9;left:8%;right:8%;bottom:8%;display:grid;place-items:center;text-align:center;min-height:13%;pointer-events:none}
+.caption span{display:inline-block;max-width:900px;color:#fff;font-size:clamp(.95rem,2.45vw,2rem);line-height:1.43;letter-spacing:.005em;font-weight:480;text-shadow:0 2px 6px #000,0 1px 14px #000;white-space:pre-line;background:#03060b82;border-radius:8px;padding:.2em .62em;text-wrap:balance}
+.caption.empty{opacity:0}
+.question-overlay{position:absolute;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;text-align:center;opacity:0;pointer-events:none;background:#05070cc9;padding:10%}
+.question-overlay strong{font-size:clamp(1.15rem,4.7vw,3.8rem);font-weight:410;line-height:1.22;letter-spacing:-.035em;text-wrap:balance}
+.controls{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:13px 15px}
+.controls .timeline{flex:1;min-width:100px;display:flex;gap:9px;align-items:center}
+.controls input[type=range]{width:100%;min-width:70px;cursor:pointer}
+.time{color:var(--muted);font-size:.82rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.controls .volume-control input{width:65px}
+.pnote{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:13px 3px;color:var(--muted);font-size:.85rem}
+.questions{min-height:560px;border:1px solid var(--line);border-radius:18px;position:relative;overflow:hidden;background:#0a111c;display:flex;flex-direction:column;justify-content:center;padding:clamp(22px,6vw,72px);text-align:center}
+.questions:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,#1d334c88,transparent 65%);pointer-events:none}
+.q-inner{position:relative;max-width:900px;width:100%;margin:auto}
+.q-count{font-size:.85rem;letter-spacing:.09em;color:var(--muted)}
+.q-text{font-size:clamp(1.7rem,5vw,3.8rem);font-weight:440;line-height:1.23;letter-spacing:-.022em;min-height:2.5em;margin:28px auto;text-wrap:balance}
+.q-nav{position:relative;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:25px}
+.q-progress{display:flex;justify-content:center;align-items:center;gap:7px;position:relative;margin:20px auto}
+.q-progress button{box-sizing:content-box;border:0;border-radius:50%;width:7px;height:7px;padding:3px;background:#647589;opacity:.5}
+.q-progress button.current{background:#c4e7f4;opacity:1;box-shadow:0 0 12px #9dccf181}
+.question-title{color:var(--muted);font-size:.94rem;margin-bottom:12px}
+#player:fullscreen,#player.pseudo-full{border:0;border-radius:0;background:#000;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}
+#player:fullscreen .frame-wrap,#player.pseudo-full .frame-wrap{flex:1;min-height:0;position:relative}
+#player:fullscreen .frame,#player.pseudo-full .frame{width:min(100vw,calc((100dvh - 70px)*16/9));max-height:calc(100dvh - 70px)}
+#player.pseudo-full{position:fixed;inset:0;z-index:100}
+#questionScreen:fullscreen,#questionScreen.question-full{border:0;border-radius:0;min-height:100dvh;width:100%;height:100%;display:flex}
+#questionScreen.question-full{position:fixed;inset:0;z-index:100}
+@media(max-width:600px){header{padding:14px 12px}main{padding:5px 8px 18px}.intro{min-height:75dvh}.intro-content{margin-top:75px}.controls{gap:7px;padding:9px}.controls .timeline{order:10;flex-basis:100%}.controls button{font-size:.76rem;padding:8px 10px}.controls .volume-control input{width:50px}.pnote{font-size:.75rem}.questions{min-height:70dvh}.caption span{font-size:clamp(.8rem,3.1vw,1.1rem)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="brand"><span></span>Staunräume</div><a class="back" href="../../index.html#zusammenleben">← Zur Übersicht</a></header>
+<main>
+<section id="intro" class="intro" aria-labelledby="title">
+<div class="intro-art"></div>
+<div class="intro-content">
+<div class="eyebrow">Denkimpulse für die großen Fragen des Lebens</div>
+<h1 id="title">Die Lotterie der Geburt</h1>
+<p class="intro-desc">Eine Gedankenreise über unterschiedliche Startbedingungen, Gerechtigkeit und die Regeln unserer Welt.</p>
+<button id="start" class="primary">Gedankenreise starten&nbsp; ▶</button>
+<div class="options">
+<label><input id="sound" type="checkbox" checked> Klanglandschaft</label>
+<label><input id="still" type="checkbox"> Sanfte Überblendungen ohne Kamerabewegung</label>
+</div>
+<p class="details">Ca. 2 Minuten 30 Sekunden · anschließend 6 Denkimpulse</p>
+</div>
+</section>
+<section id="watch" hidden>
+<div id="player" class="player">
+<div class="frame-wrap">
+<div class="frame" id="frame" aria-label="Gedankenreise über die unterschiedlichen Startbedingungen menschlichen Lebens">
+<div class="layer" data-scene="0"><div class="pic envelopes"></div></div>
+<div class="layer" data-scene="1"><div class="pic closeup"></div></div>
+<div class="layer" data-scene="2"><div class="pic home-world"></div></div>
+<div class="layer" data-scene="3"><div class="pic city-world"></div></div>
+<div class="layer" data-scene="4"><div class="pic alt rural-world"></div></div>
+<div class="layer" data-scene="5"><div class="pic alt classroom"></div></div>
+<div class="layer" data-scene="6"><div class="pic alt notebook"></div></div>
+<div class="layer" data-scene="7"><div class="pic alt playground"></div></div>
+<div class="layer" data-scene="8"><div class="pic envelopes"></div></div>
+<div class="vignette"></div>
+<div class="caption empty" id="caption"><span></span></div>
+<div class="question-overlay" id="finalQuestion"><strong>Wie würdest du die Welt gestalten, wenn du nicht wüsstest, welchen Platz du in ihr bekommst?</strong></div>
+</div>
+</div>
+<div class="controls">
+<button class="small" id="playPause" aria-label="Pausieren">Ⅱ Pause</button>
+<button class="small" id="restart" title="Neu starten">↺ Neu</button>
+<div class="timeline"><input type="range" id="seek" min="0" max="150" step=".1" value="0" aria-label="Filmposition"><span class="time" id="clock">0:00 / 2:30</span></div>
+<label class="volume-control" title="Lautstärke"><span aria-hidden="true">♫</span><input type="range" id="volume" min="0" max="1" step=".01" value=".60" aria-label="Lautstärke"></label>
+<button class="small" id="fullscreen">⛶ Vollbild</button>
+<button class="small" id="skip">Zu den Fragen</button>
+</div>
+</div>
+<div class="pnote"><button class="flat small" id="home">← Zurück</button><span>Leertaste: Pause · Esc: Vollbild verlassen</span></div>
+</section>
+<section id="questionScreen" class="questions" hidden aria-labelledby="qtext">
+<div class="q-inner">
+<div class="question-title">Die Lotterie der Geburt · Denkimpulse</div>
+<div id="qcount" class="q-count"></div>
+<h2 class="q-text" id="qtext" aria-live="polite"></h2>
+<div class="q-progress" id="dots"></div>
+<div class="q-nav"><button id="qprev">← Zurück</button><button class="primary" id="qnext">Nächste Frage →</button></div>
+<div class="q-nav"><button class="small flat" id="qhome">Zum Anfang</button><button class="small flat" id="replay">Film erneut ansehen</button><button class="small flat" id="qfull">⛶ Vollbild</button></div>
+</div>
+</section>
+<noscript>Bitte aktiviere JavaScript, um die Gedankenreise zu starten.</noscript>
+</main>
+<audio id="music" src="klangraum.mp3" preload="auto" hidden></audio>
+<script>
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const intro=$('#intro'), watch=$('#watch'), player=$('#player'), qScreen=$('#questionScreen');
+const duration=150;
+const cues=[
+ [5,15,'Stell dir vor, du dürftest die Regeln für eine Welt mitbestimmen,\nin der du leben wirst.'],
+ [18,23,'Es gibt nur eine Bedingung.'],
+ [25,33,'Du weißt noch nicht, welchen Platz du in dieser Welt bekommen wirst.'],
+ [35,45,'Du weißt nicht, wo du geboren wirst, welche Sprache du sprechen wirst\noder in welcher Familie du aufwächst.'],
+ [48,57,'Vielleicht liegt deine Schule gleich um die Ecke.'],
+ [61,70,'Vielleicht musst du jeden Morgen einen weiten Weg zurücklegen.'],
+ [74,86,'Du weißt nicht, welche Fähigkeiten du mitbringst\noder welche Unterstützung du bekommst.'],
+ [90,102,'Ob du genug zum Leben hast.\nOb du sicher bist. Ob du mitbestimmen kannst.'],
+ [105,117,'Was auch immer deine Startbedingungen sind:\nDu wirst Wünsche, Hoffnungen und Träume haben.'],
+ [121,133,'Du darfst die Regeln dieser Welt mitbestimmen.\nNoch weißt du nicht, welcher Umschlag deiner ist.']
+];
+const prompts=[
+ 'Welche Umstände unseres Lebens haben wir uns nicht selbst ausgesucht?',
+ 'Ist es gerecht, wenn alle Menschen gleich behandelt werden?',
+ 'Was sollten alle Kinder auf der Welt unabhängig von ihren Startbedingungen haben?',
+ 'Welche Regeln würdest du festlegen, bevor du deinen eigenen Platz in der Welt kennst?',
+ 'Würdest du dieselben Regeln wählen, wenn du wüsstest, dass du selbst besonders viele Möglichkeiten hast?',
+ 'Welche eigene Frage ist bei dir entstanden?'
+];
+const layers=$$('.layer').map(el=>({el,pic:el.firstElementChild}));
+const clock=$('#clock'), seek=$('#seek'), caption=$('#caption'), capText=caption.firstElementChild, finalQuestion=$('#finalQuestion');
+let time=0,playing=false,origin=0,raf=0,qIndex=0,soundOn=true,zoom=true,mode='intro';
+const clamp=(a,b,c)=>Math.min(c,Math.max(a,b));
+const smooth=x=>{x=clamp(x,0,1);return x*x*(3-2*x)};
+const mix=(a,b,t)=>a+(b-a)*t;
+const format=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const lerp=(t,a,b)=>clamp((t-a)/(b-a),0,1);
+function layer(i,opacity,scale=1){
+ const l=layers[i];l.el.style.opacity=opacity;
+ l.pic.style.transform='scale('+scale+')';
+}
+// The envelope motif frames the thought experiment. Each scene is
+// gently animated, with short, non-darkening dissolves between distinct worlds.
+const scenes=[
+ {in:0,fade:0,from:1.04,to:1.12},
+ {in:14,fade:2.4,from:1.00,to:1.10},
+ {in:30,fade:2.3,from:1.05,to:1.00},
+ {in:45,fade:2,from:1.08,to:1.00},
+ {in:58,fade:2,from:1.08,to:1.00},
+ {in:72,fade:2.1,from:1.02,to:1.08},
+ {in:88,fade:2.3,from:1.00,to:1.10},
+ {in:103,fade:2.2,from:1.06,to:1.00},
+ {in:119,fade:3.0,from:1.08,to:1.00}
+];
+function render(t){
+ for(let i=0;i<scenes.length;i++){
+  const cur=scenes[i],next=scenes[i+1];
+  const end=next?next.in+next.fade:duration;
+  const incoming=i===0?1:smooth(lerp(t,cur.in,cur.in+cur.fade));
+  // The outgoing picture stays fully opaque under the incoming image.
+  const alive=next&&t>=end?0:1;
+  const progress=smooth(lerp(t,cur.in,end));
+  layer(i,incoming*alive,zoom?mix(cur.from,cur.to,progress):1);
+ }
+ const idx=cues.findIndex(c=>t>=c[0]&&t<c[1]);
+ if(idx>=0){
+  const c=cues[idx];if(capText.textContent!==c[2])capText.textContent=c[2];
+  caption.classList.remove('empty');
+  caption.style.opacity=Math.min(smooth(lerp(t,c[0],c[0]+.7)),1-smooth(lerp(t,c[1]-.65,c[1])));
+ }else{caption.classList.add('empty');caption.style.opacity=0;}
+ finalQuestion.style.opacity=smooth(lerp(t,135,138));
+ seek.value=t;clock.textContent=format(t)+' / '+format(duration);
+}
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('#still').checked=true;
+// A dedicated tonal soundscape: sparse, softly blooming harmonies and
+// rounded glass-like resonances, with real silence between them. Keep its clock aligned to the film.
+const music=$('#music');
+function musicPosition(t){
+ try{music.currentTime=Math.max(0,Math.min(t,Number.isFinite(music.duration)?music.duration:t));}catch(e){}
+}
+function audioLevel(t,force=false){
+ const v=clamp(Number($('#volume').value),0,1);
+ if(Math.abs(music.volume-v)>.001)music.volume=v;
+ if(!playing||!soundOn){
+  if(!music.paused)music.pause();
+  if(force)musicPosition(t);
+  return;
+ }
+ if(force||(music.readyState>=2&&!music.seeking&&Math.abs(music.currentTime-t)>.45))musicPosition(t);
+}
+function startMusic(t){
+ if(!soundOn){music.pause();return;}
+ music.volume=clamp(Number($('#volume').value),0,1);
+ musicPosition(t);
+ try{const p=music.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
+function tick(now){
+ if(!playing)return;time=clamp((now-origin)/1000,0,duration);render(time);audioLevel(time);
+ if(time>=duration){pause();showQuestions();return}
+ raf=requestAnimationFrame(tick);
+}
+function play(){
+ if(playing)return;
+ if(time>=duration)time=0;
+ playing=true;origin=performance.now()-time*1000;
+ startMusic(time);
+ $('#playPause').textContent='Ⅱ Pause';$('#playPause').setAttribute('aria-label','Pausieren');
+ render(time);audioLevel(time);raf=requestAnimationFrame(tick);
+}
+function pause(){
+ if(!playing)return;
+ playing=false;cancelAnimationFrame(raf);audioLevel(time);
+ $('#playPause').textContent='▶ Weiter';$('#playPause').setAttribute('aria-label','Fortsetzen');
+}
+function setTime(t){time=clamp(t,0,duration);origin=performance.now()-time*1000;render(time);audioLevel(time,true)}
+function enter(which){mode=which;intro.hidden=which!=='intro';watch.hidden=which!=='watch';qScreen.hidden=which!=='questions'}
+function start(reset=true){if(reset){time=0}soundOn=$('#sound').checked;zoom=!$('#still').checked;enter('watch');render(time);play()}
+function closeFullscreen(){
+ if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});
+ player.classList.remove('pseudo-full');qScreen.classList.remove('question-full');
+}
+async function toggleFull(el,klass){
+ if(document.fullscreenElement){await document.exitFullscreen().catch(()=>{});return}
+ if(el.classList.contains(klass)){el.classList.remove(klass);return}
+ if(el.requestFullscreen){try{await el.requestFullscreen();return}catch{}}
+ el.classList.add(klass);
+}
+function showQuestions(){pause();closeFullscreen();enter('questions');qIndex=0;showPrompt()}
+function showPrompt(){
+ $('#qcount').textContent='Frage '+(qIndex+1)+' von '+prompts.length;
+ $('#qtext').textContent=prompts[qIndex];$('#qprev').disabled=qIndex===0;
+ $('#qnext').textContent=qIndex===prompts.length-1?'Abschließen ✓':'Nächste Frage →';
+ $$('#dots button').forEach((b,i)=>{b.classList.toggle('current',i===qIndex);b.setAttribute('aria-current',i===qIndex?'step':'false')});
+}
+prompts.forEach((_,i)=>{const b=document.createElement('button');b.setAttribute('aria-label','Frage '+(i+1));b.addEventListener('click',()=>{qIndex=i;showPrompt()});$('#dots').append(b)});
+function toHome(){pause();closeFullscreen();time=0;enter('intro')}
+$('#start').addEventListener('click',()=>start());
+$('#playPause').addEventListener('click',()=>playing?pause():play());
+$('#restart').addEventListener('click',()=>setTime(0));
+seek.addEventListener('input',()=>setTime(+seek.value));
+$('#volume').addEventListener('input',()=>audioLevel(time));
+$('#fullscreen').addEventListener('click',()=>toggleFull(player,'pseudo-full'));
+$('#skip').addEventListener('click',showQuestions);
+$('#home').addEventListener('click',toHome);
+$('#qprev').addEventListener('click',()=>{if(qIndex>0){qIndex--;showPrompt()}});
+$('#qnext').addEventListener('click',()=>{if(qIndex<prompts.length-1){qIndex++;showPrompt()}else toHome()});
+$('#qhome').addEventListener('click',toHome);
+$('#replay').addEventListener('click',()=>{closeFullscreen();start()});
+$('#qfull').addEventListener('click',()=>toggleFull(qScreen,'question-full'));
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){player.classList.remove('pseudo-full');qScreen.classList.remove('question-full')}
+ if(e.target.closest('button,input,a'))return;
+ if(mode==='watch'&&e.code==='Space'){e.preventDefault();playing?pause():play()}
+ if(mode==='questions'&&e.key==='ArrowRight'&&qIndex<prompts.length-1){qIndex++;showPrompt()}
+ if(mode==='questions'&&e.key==='ArrowLeft'&&qIndex>0){qIndex--;showPrompt()}
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='watch')pause()});
+render(0);
+</script>
+</body>
+</html>
